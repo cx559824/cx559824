@@ -1,43 +1,31 @@
 # Rodolfo Raquion
 
-I build production systems where the failure cases matter more than the happy path -
-AI agents that touch real tools, money paths that have to reconcile, and the accounting
-and messaging plumbing underneath both.
+Software engineer in Manila, Philippines.
+I build backend systems, mostly in Go and TypeScript, and I care most about what happens when things go wrong: retries, duplicates, partial failures.
 
-Manila, working Australian hours. [raquion.com](https://raquion.com)
+Website: [raquion.com](https://raquion.com)
 
----
+### Projects
 
-### What is worth looking at here
+**[invoice-relay](https://github.com/cx559824/invoice-relay)** - invoice ingestion, LLM extraction and payment reconciliation.
+The same invoice is caught twice over: by a hash of the file, and by supplier plus invoice number when it comes back as a different file.
+Money is stored as integer minor units, never floats.
+The audit log is append-only and hash-chained, and tests check that edits and deletions are detected.
+Partial payments, overpayments and payments that match nothing all have defined outcomes.
+58 tests, three runtime dependencies.
 
-Most of my work belongs to the companies who paid for it. These two are mine, and they
-are the ones I would judge me on.
+**[raquion-gallery.com](https://raquion-gallery.com)** - a photo and video gallery on AWS: Go on Lambda, DynamoDB, S3.
+Uploads go straight to S3 through presigned URLs, so large files never pass through the API.
+Older files move to a Glacier storage class on a lifecycle rule, and archived files can be restored from the app.
+Deployed with SAM from GitHub Actions using OIDC, so no AWS keys are stored.
+The source is private; the site is public.
 
-**[invoice-relay](https://github.com/cx559824/invoice-relay)** - invoice ingestion, LLM
-extraction and payment reconciliation, built around the cases demos skip. Two idempotency
-keys, because one is not enough: a content hash catches the same file delivered twice, a
-normalised supplier + invoice number catches a re-issue arriving as different bytes.
-Every monetary amount is an integer number of minor units - never a float, never summed
-as one. The audit log is append-only and hash-chained, with tests that prove an edit and
-a deletion are both detected. Partial payments, overpayments, one payment spanning
-several invoices, and payments matching nothing each have defined behaviour rather than
-an exception. 58 tests, five dependencies, no build step.
+### Not on this account
 
-**[raquion-gallery.com](https://raquion-gallery.com)** - Go on Lambda over DynamoDB and
-S3. Uploads are presigned and multipart so nothing large passes through the API; objects
-age into Glacier on a lifecycle rule and a cold file is restored before it opens. The
-restore is idempotent, because a waiting user taps the button twice. 86 test files,
-deployed by SAM and GitHub Actions, OIDC-federated with no stored keys. Source private,
-site public.
+Work I did for Undetectable.ai, Selr AI and KlaudSol belongs to those organizations and is not included here.
 
-### The rest of this account
+### Tools
 
-A long tail of public repositories - Go, Rust, Python, TypeScript - much of it plainly
-learning in the open, and labelled as such rather than dressed up as products. I would
-rather you find it honestly described.
+Go, TypeScript, React, Postgres, AWS, Docker.
 
-### Writing
-
-[raquion.com/writing](https://raquion.com) - mostly failures that were quiet: things
-that reported success while doing nothing, and tests that passed while the feature was
-broken.
+The other public repos here are mostly experiments and learning projects.
